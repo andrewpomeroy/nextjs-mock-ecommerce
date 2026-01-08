@@ -6,7 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:performance": "playwright test tests/performance --reporter=html",
+    "test:baseline": "playwright test tests/performance/generate-baseline.spec.ts",
+    "test:baseline:quick": "playwright test tests/performance/generate-baseline.spec.ts --grep=\"quick\"",
+    "test:baseline:mobile": "playwright test tests/performance/generate-baseline.spec.ts --grep=\"mobile\"",
+    "test:pages": "playwright test tests/performance/page-performance.spec.ts",
+    "test:journey": "playwright test tests/performance/user-journey.spec.ts",
+    "test:responsive": "playwright test tests/performance/responsive-performance.spec.ts",
+    "perf:install": "npx playwright install",
+    "perf:debug": "playwright test tests/performance --debug",
+    "perf:report": "playwright show-report",
+    "perf:demo": "playwright test tests/performance/demo.spec.ts --grep=\"demo\""
   },
   "dependencies": {
     "next": "16.1.1",
@@ -14,12 +25,14 @@
     "react-dom": "19.2.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
+    "playwright": "^1.57.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -42,3 +42,9 @@ next-env.d.ts
 
 # Claude Code
 .claude
+
+# Playwright/performance-testing
+test-results
+playwright-report
+performance-results.json
+tests/performance/results
